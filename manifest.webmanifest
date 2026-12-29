@@ -9,7 +9,7 @@
     {
       "src": "assets/app-icon.jpg",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
