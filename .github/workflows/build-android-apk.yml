@@ -60,9 +60,13 @@ jobs:
               <path android:fillColor="#8FF1E1" android:pathData="M90,84 A5,5 0,1 0,80 84 A5,5 0,1 0,90 84"/>
           </vector>
           XML
+          mkdir -p android/app/src/main/res/values
+          cat > android/app/src/main/res/values/ats_xray_colors.xml <<'XML'
+          <resources><color name="ats_xray_icon_bg">#0B1423</color></resources>
+          XML
           cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'XML'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="#0B1423"/>
+              <background android:drawable="@color/ats_xray_icon_bg"/>
               <foreground android:drawable="@drawable/ats_xray_foreground"/>
           </adaptive-icon>
           XML
