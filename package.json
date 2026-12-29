@@ -1,0 +1,17 @@
+{
+  "name": "ats-xray",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual ATS X-Ray resume analyzer",
+  "scripts": {
+    "android:prepare": "cap add android && cap sync android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
