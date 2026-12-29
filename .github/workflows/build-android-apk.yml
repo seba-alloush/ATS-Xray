@@ -55,14 +55,9 @@ jobs:
 
       - name: Apply supplied Android launcher icon
         run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick
           mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
           cp assets/app-icon.jpg android/app/src/main/res/drawable-nodpi/ats_xray_icon.jpg
-          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
-            set -- $spec
-            density="$1"
-            size="$2"
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             mkdir -p "android/app/src/main/res/mipmap-$density"
             convert assets/app-icon.jpg -resize "${size}x${size}!" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
             cp "android/app/src/main/res/mipmap-$density/ic_launcher.png" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
