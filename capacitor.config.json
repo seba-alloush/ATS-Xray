@@ -1,0 +1,9 @@
+{
+  "appId": "com.sebaalloush.atsxray",
+  "appName": "ATS X-Ray",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
