@@ -59,8 +59,8 @@ jobs:
           cp assets/app-icon.jpg android/app/src/main/res/drawable-nodpi/ats_xray_icon.jpg
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             mkdir -p "android/app/src/main/res/mipmap-$density"
-            convert assets/app-icon.jpg -resize "${size}x${size}!" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
-            cp "android/app/src/main/res/mipmap-$density/ic_launcher.png" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
+            cp assets/app-icon.jpg "android/app/src/main/res/mipmap-$density/ic_launcher.jpg"
+            cp assets/app-icon.jpg "android/app/src/main/res/mipmap-$density/ic_launcher_round.jpg"
           done
           cat > android/app/src/main/res/drawable/ats_xray_foreground.xml <<'XML'
           <bitmap xmlns:android="http://schemas.android.com/apk/res/android"
