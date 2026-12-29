@@ -7,7 +7,7 @@
   "theme_color": "#080f1c",
   "icons": [
     {
-      "src": "assets/atsxray-mark.svg",
+      "src": "assets/app-icon.jpg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

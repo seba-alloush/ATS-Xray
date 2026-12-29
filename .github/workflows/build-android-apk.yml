@@ -53,24 +53,25 @@ jobs:
       - name: Sync web app
         run: npx cap sync android
 
-      - name: Apply original Android launcher icon
+      - name: Apply supplied Android launcher icon
         run: |
-          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26
+          mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cp assets/app-icon.jpg android/app/src/main/res/drawable-nodpi/ats_xray_icon.jpg
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            density="$1"
+            size="$2"
+            mkdir -p "android/app/src/main/res/mipmap-$density"
+            magick assets/app-icon.jpg -resize "${size}x${size}!" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
+            cp "android/app/src/main/res/mipmap-$density/ic_launcher.png" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
+          done
           cat > android/app/src/main/res/drawable/ats_xray_foreground.xml <<'XML'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="128" android:viewportHeight="128">
-              <path android:fillColor="#13243A" android:pathData="M37,27 L76,27 L93,44 L93,100 L37,100 Z"/>
-              <path android:strokeColor="#83F0DC" android:strokeWidth="3" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M37,27 L76,27 L93,44 L93,100 L37,100 Z M76,27 L76,45 L93,45"/>
-              <path android:strokeColor="#9BB4CC" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M49,58 L80,58 M49,70 L70,70 M49,82 L76,82"/>
-              <path android:fillColor="#0A1727" android:strokeColor="#83F0DC" android:strokeWidth="4" android:pathData="M105,84 A20,20 0,1 0,65 84 A20,20 0,1 0,105 84"/>
-              <path android:strokeColor="#8FF1E1" android:strokeWidth="2" android:pathData="M85,70 L85,98 M71,84 L99,84 M75,74 L95,94 M95,74 L75,94"/>
-              <path android:fillColor="#8FF1E1" android:pathData="M90,84 A5,5 0,1 0,80 84 A5,5 0,1 0,90 84"/>
-          </vector>
+          <bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+              android:src="@drawable/ats_xray_icon"
+              android:gravity="fill" />
           XML
-          mkdir -p android/app/src/main/res/values
           cat > android/app/src/main/res/values/ats_xray_colors.xml <<'XML'
-          <resources><color name="ats_xray_icon_bg">#0B1423</color></resources>
+          <resources><color name="ats_xray_icon_bg">#85847D</color></resources>
           XML
           cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'XML'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
