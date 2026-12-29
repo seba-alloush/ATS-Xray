@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir -p www/assets
           cp index.html style.css app.js manifest.webmanifest www/
-          cp assets/atsxray-mark.svg www/assets/
+          cp assets/app-icon.jpg www/assets/
 
       - name: Create Android project
         run: npx cap add android
