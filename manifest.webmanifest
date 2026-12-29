@@ -1,0 +1,16 @@
+{
+  "name": "ATS X-Ray — Career Intelligence",
+  "short_name": "ATS X-Ray",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080f1c",
+  "theme_color": "#080f1c",
+  "icons": [
+    {
+      "src": "assets/atsxray-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
