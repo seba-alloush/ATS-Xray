@@ -58,6 +58,8 @@ jobs:
 
       - name: Apply supplied Android launcher icon
         run: |
+        run: |
+          echo "Restoring the original supplied ATS X-Ray launcher icon"
           mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
           cp assets/app-icon.jpg android/app/src/main/res/drawable-nodpi/ats_xray_icon.jpg
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
