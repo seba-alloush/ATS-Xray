@@ -8,6 +8,12 @@ on:
       - "index.html"
       - "style.css"
       - "app.js"
+      - "upgrades.js"
+      - "offline.js"
+      - "sw.js"
+      - "vendor/**"
+      - "assets/app-icon.jpg"
+      - "README.md"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/build-android-apk.yml"
@@ -44,8 +50,10 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www/assets
-          cp index.html style.css app.js manifest.webmanifest www/
+          cp index.html style.css app.js upgrades.js offline.js sw.js manifest.webmanifest www/
+          mkdir -p www/assets vendor
           cp assets/app-icon.jpg www/assets/
+          cp -R vendor/pdfjs-3.11.174 www/vendor/
 
       - name: Create Android project
         run: npx cap add android
