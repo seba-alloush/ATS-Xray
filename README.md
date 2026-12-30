@@ -27,5 +27,6 @@ Then visit `http://localhost:8000`.
 
 - PDF.js 3.11.174 and its matching worker are vendored under `vendor/pdfjs-3.11.174/`; PDF text extraction does not require a CDN or network access.
 - The bundled PDF.js distribution is licensed under Apache-2.0; see `vendor/pdfjs-3.11.174/LICENSE`.
+- On HTTPS or localhost, a service worker caches the app shell and PDF.js files after the first successful load so the app can reopen offline. Service workers are not available when opening the HTML directly via `file://`.
 - Scoring is a heuristic educational estimate, not a prediction of any employer's ATS result.
 - Review every suggested edit and only include skills, experience, and metrics that are accurate.
