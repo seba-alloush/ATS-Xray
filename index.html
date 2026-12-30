@@ -1,93 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080f1c">
-  <meta name="description" content="A private, bilingual resume intelligence workspace.">
-  <title>ATS X-Ray — Career Intelligence</title>
-  <link rel="icon" type="image/svg+xml" href="assets/app-icon.jpg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="upgrades.js"></script>
-  <script defer src="offline.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1c"><meta name="description" content="A private, bilingual resume intelligence workspace.">
+<title>ATS X-Ray — Career Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="assets/app-icon.jpg"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/pdfjs-3.11.174/pdf.min.js"></script><script defer src="app.js"></script>
+<script defer src="upgrades.js"></script><script defer src="offline.js"></script>
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="ATS X-Ray home">
-      <img src="assets/app-icon.jpg" alt="" class="brand-logo">
-      <span class="brand-name">ATS<span>/</span>XRAY<small>CAREER INTELLIGENCE</small></span>
-    </a>
-    <div class="top-actions">
-      <span class="privacy"><i></i><span data-i18n="private">LOCAL & PRIVATE</span></span>
-      <span class="top-divider"></span>
-      <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">عربي <span>↗</span></button>
-    </div>
-  </header>
-  <main class="shell">
-    <section class="hero">
-      <div class="hero-copy-block">
-        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">CAREER INTELLIGENCE / SCAN 001</span></div>
-        <h1 data-i18n="headline">See your resume<br><em>through the ATS.</em></h1>
-        <p data-i18n="subhead">A clear, practical X-ray of how well your resume aligns with a job description. No uploads. No accounts. Just insight.</p>
-        <div class="hero-meta"><span><b>01</b> <span data-i18n="parse">PARSE</span></span><span><b>02</b> <span data-i18n="compare">COMPARE</span></span><span><b>03</b> <span data-i18n="improve">IMPROVE</span></span></div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="scan-core"><img src="assets/app-icon.jpg" alt=""></div>
-        <span class="orbit-label label-top">SIGNAL / 01</span><span class="orbit-label label-bottom">PROFILE ANALYSIS</span>
-        <span class="spark spark-a"></span><span class="spark spark-b"></span>
-      </div>
-    </section>
-
-    <section class="workspace" aria-labelledby="workspaceTitle">
-      <div class="section-head">
-        <div><div class="kicker" data-i18n="inputKicker">INPUT DATA</div><h2 id="workspaceTitle" data-i18n="configure">Configure your scan</h2><p class="section-sub" data-i18n="sectionSub">Two inputs. One clear picture of your match.</p></div>
-        <button id="sampleBtn" class="text-btn" type="button"><span class="sparkle">✦</span><span data-i18n="loadSample">Load sample data</span></button>
-      </div>
-      <div class="input-grid">
-        <article class="panel input-panel resume-panel">
-          <div class="panel-head"><div class="panel-icon">01</div><div><h3 data-i18n="resumeTitle">Your resume</h3><p data-i18n="resumeHint">Upload a PDF or paste your text</p></div><span class="panel-status"><i></i> INPUT</span></div>
-          <label id="dropZone" class="dropzone" for="resumeFile">
-            <input id="resumeFile" type="file" accept=".pdf,.txt,application/pdf,text/plain">
-            <span class="upload-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <strong data-i18n="drop">Drop your file here</strong><small data-i18n="browse">or click to browse · PDF / TXT</small><span id="fileName" class="file-name"></span>
-          </label>
-          <div class="or"><span data-i18n="orPaste">OR PASTE RESUME TEXT</span></div>
-          <textarea id="resumeText" spellcheck="false" data-placeholder="resumePlaceholder" placeholder="Paste your resume content here..."></textarea>
-          <div class="field-foot"><span>PDF · TXT · TEXT</span><span>01 / 02</span></div>
-        </article>
-        <article class="panel input-panel job-panel">
-          <div class="panel-head"><div class="panel-icon blue-icon">02</div><div><h3 data-i18n="jobTitle">Target job description</h3><p data-i18n="jobHint">The role you're applying for</p></div><span class="panel-status"><i class="blue-dot"></i> TARGET</span></div>
-          <div class="job-label"><span class="job-dot"></span><span data-i18n="jobContext">JOB CONTEXT</span><span class="optional" data-i18n="required">REQUIRED</span></div>
-          <textarea id="jobText" class="job-text" spellcheck="false" data-placeholder="jobPlaceholder" placeholder="Paste the job description here..."></textarea>
-          <div class="tip"><span class="tip-icon">i</span><span data-i18n="tip">Tip: Include the full description for a more useful keyword comparison.</span></div>
-          <div class="field-foot"><span>ROLE REQUIREMENTS</span><span>02 / 02</span></div>
-        </article>
-      </div>
-      <div class="scan-bar">
-        <div class="scan-assurance"><span class="shield">◇</span><div><strong>PRIVATE BY DESIGN</strong><p data-i18n="localNote">Your text is processed in this browser and is not sent to a server.</p></div></div>
-        <button id="scanBtn" class="scan-btn" type="button"><span class="scan-btn-icon">✳</span><span data-i18n="scan">Run X-Ray scan</span><b>↗</b></button>
-      </div>
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section id="results" class="results hidden" aria-live="polite">
-      <div class="results-head"><div><div class="kicker" data-i18n="reportKicker">SCAN REPORT / GENERATED LOCALLY</div><h2 data-i18n="reportTitle">Your resume X-Ray</h2><p class="section-sub">A focused breakdown of alignment and document quality.</p></div><div class="export-actions"><button id="exportTxt" class="outline-btn" type="button">↓ TXT</button><button id="exportHtml" class="outline-btn" type="button">↓ HTML</button></div></div>
-      <div class="score-layout">
-        <article class="panel score-panel"><div class="kicker" data-i18n="overall">OVERALL ALIGNMENT</div><div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><small>/100</small></div></div><div id="scoreLabel" class="score-label">—</div><p class="muted" data-i18n="scoreDisclaimer">An educational estimate, not a real ATS prediction.</p></article>
-        <div class="metric-stack"><article class="metric-card"><span class="metric-symbol green">✓</span><div><small data-i18n="matched">MATCHED KEYWORDS</small><strong id="matchedCount">0</strong></div><span class="metric-note" data-i18n="foundInResume">found in resume</span></article><article class="metric-card"><span class="metric-symbol amber">!</span><div><small data-i18n="missing">MISSING KEYWORDS</small><strong id="missingCount">0</strong></div><span class="metric-note" data-i18n="inJobPost">in job post</span></article><article class="metric-card"><span class="metric-symbol blue">⌁</span><div><small data-i18n="resumeWords">RESUME WORD COUNT</small><strong id="wordCount">0</strong></div><span class="metric-note" data-i18n="parsedWords">parsed words</span></article></div>
-      </div>
-      <div class="analysis-grid">
-        <article class="panel"><div class="panel-head"><div><div class="kicker" data-i18n="keywordsKicker">SEMANTIC CHECK</div><h3 data-i18n="keywordTitle">Keyword intelligence</h3></div><span class="pill" data-i18n="liveAnalysis">LIVE ANALYSIS</span></div><div class="legend"><span><i class="legend-dot hit"></i><span data-i18n="present">Present</span></span><span><i class="legend-dot miss"></i><span data-i18n="notFound">Not found</span></span></div><div id="keywordCloud" class="keyword-cloud"></div><div id="keywordEmpty" class="empty-note hidden" data-i18n="noKeywords">Add a job description to detect relevant terms.</div></article>
-        <article class="panel"><div class="panel-head"><div><div class="kicker" data-i18n="formatKicker">DOCUMENT HEALTH</div><h3 data-i18n="formatTitle">Formatting diagnostics</h3></div><span class="pill">PDF / TXT</span></div><div id="warnings" class="warning-list"></div></article>
-      </div>
-      <article class="panel suggestions-panel"><div class="panel-head"><div><div class="kicker" data-i18n="upgradeKicker">ACTIONABLE IMPROVEMENTS</div><h3 data-i18n="suggestTitle">Bullet point workshop</h3><p data-i18n="suggestSub">Use these prompts to make existing experience clearer. Keep every claim truthful.</p></div><span class="pill accent-pill">AI-FREE / LOCAL</span></div><div id="suggestions" class="suggestions"></div></article>
-      <div class="report-foot"><span data-i18n="footnote">X-Ray is a guidance tool. Hiring systems vary; no score guarantees an outcome.</span><button id="resetBtn" class="text-btn" type="button" data-i18n="reset">↺ Reset scan</button></div>
-    </section>
-    <footer><span>ATS/XRAY © 2026</span><span data-i18n="footerText">BUILT FOR CLARITY. DESIGNED FOR PEOPLE.</span><a href="https://github.com/seba-alloush/ATS-Xray" target="_blank" rel="noreferrer">SOURCE ↗</a></footer>
-  </main>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
+<header class="topbar"><a class="brand" href="#" aria-label="ATS X-Ray home"><img src="assets/app-icon.jpg" alt="" class="brand-logo"><span class="brand-name">ATS<span>/</span>XRAY<small>CAREER INTELLIGENCE</small></span></a>
+<div class="top-actions"><span class="privacy"><i></i><span data-i18n="private">LOCAL & PRIVATE</span></span><span class="top-divider"></span><button id="langToggle" class="lang-btn" type="button">عربي</button></div></header>
+<main class="shell">
+<section class="hero"><div class="hero-copy-block"><div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">CAREER INTELLIGENCE / SCAN 001</span></div>
+<h1 data-i18n="headline">See your resume<br><em>through the ATS.</em></h1><p data-i18n="subhead">A clear, practical X-ray of how well your resume aligns with a job description.</p>
+<div class="hero-meta"><span><b>01</b> <span data-i18n="parse">PARSE</span></span><span><b>02</b> <span data-i18n="compare">COMPARE</span></span><span><b>03</b> <span data-i18n="improve">IMPROVE</span></span></div></div>
+<div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="scan-core"><img src="assets/app-icon.jpg" alt=""></div><span class="orbit-label label-top">SIGNAL / 01</span><span class="orbit-label label-bottom">PROFILE ANALYSIS</span><span class="spark spark-a"></span><span class="spark spark-b"></span></div></section>
+<section class="workspace" aria-labelledby="workspaceTitle"><div class="section-head"><div><div class="kicker" data-i18n="inputKicker">INPUT DATA</div><h2 id="workspaceTitle" data-i18n="configure">Configure your scan</h2><p class="section-sub" data-i18n="sectionSub">Two inputs. One clear picture of your match.</p></div><button id="sampleBtn" class="text-btn" type="button" data-i18n="loadSample">Load sample data</button></div>
+<div class="input-grid"><article class="panel input-panel"><div class="panel-head"><div class="panel-icon">01</div><div><h3 data-i18n="resumeTitle">Your resume</h3><p data-i18n="resumeHint">Upload a PDF or paste your text</p></div></div>
+<label id="dropZone" class="dropzone" for="resumeFile"><input id="resumeFile" type="file" accept=".pdf,.txt,application/pdf,text/plain"><span class="upload-symbol">↑</span><strong data-i18n="drop">Drop your file here</strong><small data-i18n="browse">or click to browse · PDF / TXT</small><span id="fileName" class="file-name"></span></label>
+<div class="or"><span data-i18n="orPaste">OR PASTE RESUME TEXT</span></div><textarea id="resumeText" spellcheck="false" data-placeholder="resumePlaceholder" placeholder="Paste your resume content here..."></textarea><div class="field-foot"><span>PDF · TXT · TEXT</span><span>01 / 02</span></div></article>
+<article class="panel input-panel"><div class="panel-head"><div class="panel-icon blue-icon">02</div><div><h3 data-i18n="jobTitle">Target job description</h3><p data-i18n="jobHint">The role you're applying for</p></div></div>
+<div class="job-label"><span class="job-dot"></span><span data-i18n="jobContext">JOB CONTEXT</span><span class="optional" data-i18n="required">REQUIRED</span></div><textarea id="jobText" class="job-text" spellcheck="false" data-placeholder="jobPlaceholder" placeholder="Paste the job description here..."></textarea><div class="tip"><span class="tip-icon">i</span><span data-i18n="tip">Include the full description for a useful comparison.</span></div><div class="field-foot"><span>ROLE REQUIREMENTS</span><span>02 / 02</span></div></article></div>
+<div class="scan-bar"><div class="scan-assurance"><span class="shield">◇</span><div><strong data-i18n="privacyByDesign">PRIVATE BY DESIGN</strong><p data-i18n="localNote">Your text is processed in this browser.</p></div></div><button id="scanBtn" class="scan-btn" type="button"><span>✳</span><span data-i18n="scan">Run X-Ray scan</span><b>↗</b></button></div><p id="status" class="status" role="status" aria-live="polite"></p></section>
+<section id="results" class="results hidden" aria-live="polite"><div class="results-head"><div><div class="kicker" data-i18n="reportKicker">SCAN REPORT / GENERATED LOCALLY</div><h2 data-i18n="reportTitle">Your resume X-Ray</h2><p class="section-sub" data-i18n="reportSub">A transparent breakdown of skills and document quality.</p></div><div class="export-actions"><button id="exportTxt" class="outline-btn" type="button">↓ TXT</button><button id="exportHtml" class="outline-btn" type="button">↓ HTML</button></div></div>
+<article class="panel result-card"><div class="card-title"><span class="step-number">01</span><div><h3 data-i18n="scoreTitle">Score & transparent formula</h3><p data-i18n="scoreSub">Four weighted signals make up the estimate.</p></div></div><div class="score-layout"><div class="score-panel"><div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><small>/100</small></div></div><div id="scoreLabel" class="score-label">—</div></div><div id="formula" class="formula-list"></div></div><p class="muted" data-i18n="scoreDisclaimer">An educational estimate, not a real ATS prediction.</p></article>
+<article class="panel result-card"><div class="card-title"><span class="step-number">02</span><div><h3 data-i18n="keywordTitle">Visual keyword cloud</h3><p data-i18n="keywordSub">Green means matched; red means missing.</p></div></div><div class="legend"><span><i class="legend-dot hit"></i><span data-i18n="present">Matched</span></span><span><i class="legend-dot miss"></i><span data-i18n="notFound">Missing</span></span></div><div id="keywordCloud" class="keyword-cloud"></div><div id="keywordEmpty" class="empty-note hidden" data-i18n="noKeywords">No eligible skills were detected.</div></article>
+<article class="panel result-card"><div class="card-title"><span class="step-number">03</span><div><h3 data-i18n="strengthGapTitle">Strengths & gap analysis</h3><p data-i18n="strengthGapSub">Only recognized technical skills, tools, methods and certifications.</p></div></div><div class="two-panels"><section class="inner-panel"><h4 data-i18n="strengths">Strengths</h4><div id="strengths" class="pill-list"></div><p id="strengthSummary" class="summary-line"></p></section><section class="inner-panel"><h4 data-i18n="gaps">Gaps</h4><h5 data-i18n="requiredSkills">Required (أساسية)</h5><div id="requiredGaps" class="pill-list"></div><h5 data-i18n="preferredSkills">Preferred (إضافية)</h5><div id="preferredGaps" class="pill-list"></div></section></div></article>
+<article class="panel result-card"><div class="card-title"><span class="step-number">04</span><div><h3 data-i18n="structureTitle">ATS structure & readability</h3><p data-i18n="structureSub">A unified check of common parsing risks.</p></div></div><div id="warnings" class="check-grid"></div></article>
+<article class="panel result-card"><div class="card-title"><span class="step-number">05</span><div><h3 data-i18n="workshopTitle">Smart experience workshop</h3><p data-i18n="workshopSub">Real sentences from your resume only.</p></div></div><div id="suggestions" class="suggestions"></div></article>
+<article class="panel result-card"><div class="card-title"><span class="step-number">06</span><div><h3 data-i18n="sandboxTitle">Before vs. after sandbox</h3><p data-i18n="sandboxSub">Test truthful edits without changing the original resume.</p></div></div><div class="quick-add-head" data-i18n="quickAdd">Quick-add a missing skill</div><div id="quickAdd" class="quick-add"></div><textarea id="sandboxText" class="sandbox-text" data-placeholder="sandboxPlaceholder" placeholder="Add a truthful skill or edit..."></textarea><div class="sim-grid"><div><span data-i18n="originalScore">Original score</span><strong id="originalScore">0</strong></div><div><span data-i18n="simulatedScore">New simulated score</span><strong id="simulatedScore">0</strong></div></div><p class="muted" data-i18n="truthNote">Only add skills you genuinely have. Simulation does not edit your resume.</p></article>
+<div class="bottom-actions"><button id="resetBtn" class="outline-btn" type="button" data-i18n="reset">New Scan (فحص جديد)</button><button id="deleteBtn" class="danger-btn" type="button" data-i18n="deleteData">Delete Data Now (حذف البيانات فوراً)</button></div>
+<div class="privacy-bottom"><button id="privacyBtn" class="text-btn" type="button" data-i18n="privacyPolicy">Privacy Policy</button><p data-i18n="footnote">Guidance only. Hiring systems vary; no score guarantees an outcome.</p></div>
+</section>
+<footer><span>ATS/XRAY © 2026</span><span data-i18n="footerText">BUILT FOR CLARITY. DESIGNED FOR PEOPLE.</span></footer>
+</main>
+<div id="privacyModal" class="privacy-modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><div class="privacy-dialog"><button id="closePrivacy" class="outline-btn" type="button" data-i18n="close">Close</button><h3 id="privacyTitle" data-i18n="privacyTitle">Privacy policy</h3><div id="privacyCopy"></div></div></div>
 </body></html>
