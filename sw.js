@@ -1,10 +1,10 @@
 const CACHE_NAME = "ats-xray-shell-v1";
 const CORE_ASSETS = [
-  "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./upgrades.js",
+  "./offline.js",
   "./manifest.webmanifest",
   "./assets/app-icon.jpg",
   "./vendor/pdfjs-3.11.174/pdf.min.js",
